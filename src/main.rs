@@ -1,5 +1,10 @@
+use std::collections::BTreeMap;
+
 use axum::{Json, Router, response::IntoResponse, routing::get, routing::post};
 use serde_json::json;
+
+use crate::orderbook::OrderBook;
+mod orderbook;
 
 #[tokio::main]
 async fn main() {
@@ -13,6 +18,11 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3001").await.unwrap();
     println!("Server started successfully at 0.0.0.0:3001");
     axum::serve(listener, app).await.unwrap();
+
+    let mut orderbook = OrderBook{
+        bids: BTreeMap::new(),
+        asks : BTreeMap::new()
+    };
 }
 
 
