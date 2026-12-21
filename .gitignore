@@ -3,6 +3,14 @@
 /main
 **/*.rs.bk
 
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+coverage/
+
 # Environment variables
 .env
 .env.*
@@ -15,11 +23,21 @@
 
 # Logs
 *.log
+/clients/logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # IDE
 .idea/
 .vscode/
-*.swp
+*.sw?
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
 # Operating system
 .DS_Store

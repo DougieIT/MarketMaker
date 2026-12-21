@@ -14,3 +14,7 @@ I want to learn how limit orders form an order book, how bids and asks determine
 | Docker | Packaging and running the exchange in containers |
 | Kubernetes | Deploying containers and managing restarts and scaling |
 | Kafka | Publishing and replaying order and trade events |
+
+
+# Rough Planned Architecture
+![Architecture](docs/proposed_architecture.png)
