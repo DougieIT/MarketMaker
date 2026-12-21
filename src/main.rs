@@ -1,13 +1,12 @@
-use std::collections::BTreeMap;
-
 use axum::{Json, Router, response::IntoResponse, routing::get, routing::post};
 use serde_json::json;
 
-use crate::orderbook::OrderBook;
+use crate::orderbook::BTreeOrderBook;
 mod orderbook;
 
 #[tokio::main]
 async fn main() {
+    let _orderbook = BTreeOrderBook::default();
     // build our application with a single route
     let app = Router::new()
     .route("/get_orderbook", get(get_orderbook))
@@ -18,16 +17,11 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3001").await.unwrap();
     println!("Server started successfully at 0.0.0.0:3001");
     axum::serve(listener, app).await.unwrap();
-
-    let mut orderbook = OrderBook{
-        bids: BTreeMap::new(),
-        asks : BTreeMap::new()
-    };
 }
 
 
 
-async fn submit_order() -> impl IntoResponse {
+async fn submit_order() -> impl IntoResponse{
     let json_response = json!({
         "status": "ok",
         "message": "Not implemented yet"
@@ -49,5 +43,4 @@ async fn get_orderid() -> impl IntoResponse{
         "message": "Not implemented yet"
     });
         Json(json_response)
-
 }
