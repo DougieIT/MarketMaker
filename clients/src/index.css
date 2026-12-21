@@ -1,0 +1,21 @@
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #0b0d0f;
+  color: #f3f5f7;
+  font: 500 15px 'Space Grotesk Variable', sans-serif;
+  --mono: 'JetBrains Mono Variable', monospace;
+  --line: #2b3036;
+  --muted: #979fa9;
+  --lime: #c1fa70;
+  color-scheme: dark;
+}
+button, input { font: inherit; color: inherit; border: none; background: transparent }
+button { cursor: pointer; font-weight: 650 }
+button:hover { filter: brightness(1.12) }
+button:focus-visible { outline: 2px solid white; outline-offset: 2px }
+button:disabled { cursor: default; opacity: .5 }
+h1,h2,p { margin: 0 }
