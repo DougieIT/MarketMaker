@@ -98,3 +98,12 @@ impl OrderBook for BTreeOrderBook{
         self.bids.last_key_value().map(|(price, _) | *price)
     }
 }
+
+#[cfg(test)]
+mod tests;
+
+// TESTING
+// insert lowest price works ask
+// insert highest price works bid
+// duplicate order_id
+// FIFO time ordering
