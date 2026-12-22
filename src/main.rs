@@ -3,6 +3,7 @@ use serde_json::json;
 
 use crate::orderbook::BTreeOrderBook;
 mod orderbook;
+mod engine;
 
 #[tokio::main]
 async fn main() {
